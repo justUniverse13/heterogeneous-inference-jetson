@@ -1,0 +1,1065 @@
+{
+ "model": "yolov8s.pt",
+ "imgsz": 640,
+ "device": "cuda",
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "dtype": "torch.float16",
+ "elem_bytes": 2,
+ "warmup": 30,
+ "runs": 100,
+ "repeats": 3,
+ "t_full_measured_ms": 10.921021666921055,
+ "t_full_runs_ms": [
+  10.710642000194639,
+  10.842531000962481,
+  11.209891999606043
+ ],
+ "t_full_used_ms": 4.13,
+ "t_full_source": "published Orin NX benchmark",
+ "total_layer_ms": 10.412571365789821,
+ "bw_mbps": 900.0,
+ "bw_list": [
+  100.0,
+  900.0,
+  1000.0,
+  10000.0,
+  100000.0
+ ],
+ "lat_ms": 0.3,
+ "layer_names": [
+  "Conv",
+  "Conv",
+  "C2f",
+  "Conv",
+  "C2f",
+  "Conv",
+  "C2f",
+  "Conv",
+  "C2f",
+  "SPPF",
+  "Upsample",
+  "Concat",
+  "C2f",
+  "Upsample",
+  "Concat",
+  "C2f",
+  "Conv",
+  "Concat",
+  "C2f",
+  "Conv",
+  "Concat",
+  "C2f",
+  "Detect"
+ ],
+ "per_layer_ms": {
+  "0": 0.3394313358391325,
+  "1": 0.34468300252531964,
+  "2": 0.7292263384442776,
+  "3": 0.27399066525201005,
+  "4": 0.8815263370828083,
+  "5": 0.24340433340209225,
+  "6": 0.8328240050468594,
+  "7": 0.2601256632866959,
+  "8": 0.6274299983245631,
+  "9": 0.4541133324770878,
+  "10": 0.06810433464124799,
+  "11": 0.07232766520852844,
+  "12": 0.5769823375158012,
+  "13": 0.07675167173147202,
+  "14": 0.08769666814866166,
+  "15": 0.608146337326616,
+  "16": 0.21297966750959554,
+  "17": 0.06310566949347655,
+  "18": 0.5707386698729048,
+  "19": 0.23989533462251225,
+  "20": 0.059998996245364346,
+  "21": 0.5971556680742651,
+  "22": 2.1919333337185285
+ },
+ "sizes_bytes": {
+  "0": 6553600,
+  "1": 3276800,
+  "2": 3276800,
+  "3": 1638400,
+  "4": 1638400,
+  "5": 819200,
+  "6": 819200,
+  "7": 409600,
+  "8": 409600,
+  "9": 409600,
+  "10": 1638400,
+  "11": 2457600,
+  "12": 819200,
+  "13": 3276800,
+  "14": 4915200,
+  "15": 1638400,
+  "16": 409600,
+  "17": 1228800,
+  "18": 819200,
+  "19": 204800,
+  "20": 614400,
+  "21": 409600,
+  "22": 1411200
+ },
+ "shapes": {
+  "0": [
+   1,
+   32,
+   320,
+   320
+  ],
+  "1": [
+   1,
+   64,
+   160,
+   160
+  ],
+  "2": [
+   1,
+   64,
+   160,
+   160
+  ],
+  "3": [
+   1,
+   128,
+   80,
+   80
+  ],
+  "4": [
+   1,
+   128,
+   80,
+   80
+  ],
+  "5": [
+   1,
+   256,
+   40,
+   40
+  ],
+  "6": [
+   1,
+   256,
+   40,
+   40
+  ],
+  "7": [
+   1,
+   512,
+   20,
+   20
+  ],
+  "8": [
+   1,
+   512,
+   20,
+   20
+  ],
+  "9": [
+   1,
+   512,
+   20,
+   20
+  ],
+  "10": [
+   1,
+   512,
+   40,
+   40
+  ],
+  "11": [
+   1,
+   768,
+   40,
+   40
+  ],
+  "12": [
+   1,
+   256,
+   40,
+   40
+  ],
+  "13": [
+   1,
+   256,
+   80,
+   80
+  ],
+  "14": [
+   1,
+   384,
+   80,
+   80
+  ],
+  "15": [
+   1,
+   128,
+   80,
+   80
+  ],
+  "16": [
+   1,
+   128,
+   40,
+   40
+  ],
+  "17": [
+   1,
+   384,
+   40,
+   40
+  ],
+  "18": [
+   1,
+   256,
+   40,
+   40
+  ],
+  "19": [
+   1,
+   256,
+   20,
+   20
+  ],
+  "20": [
+   1,
+   768,
+   20,
+   20
+  ],
+  "21": [
+   1,
+   512,
+   20,
+   20
+  ],
+  "22": [
+   1,
+   84,
+   8400
+  ]
+ },
+ "rows": [
+  {
+   "cut_after": 0,
+   "layer": "Conv",
+   "alpha": 0.032598224196025545,
+   "n_crossing": 1,
+   "crossing": [
+    0
+   ],
+   "crossing_bytes": {
+    "0": 6553600
+   },
+   "d_bytes": 6553600,
+   "d_kib": 6400.0,
+   "budget_bytes": 0.0,
+   "budget_kib": 0.0,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -6400.0,
+   "req_bw_mbps": Infinity,
+   "out_shape": [
+    1,
+    32,
+    320,
+    320
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": false
+   }
+  },
+  {
+   "cut_after": 1,
+   "layer": "Conv",
+   "alpha": 0.0657008066818239,
+   "n_crossing": 1,
+   "crossing": [
+    1
+   ],
+   "crossing_bytes": {
+    "1": 3276800
+   },
+   "d_bytes": 3276800,
+   "d_kib": 3200.0,
+   "budget_bytes": 0.0,
+   "budget_kib": 0.0,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -3200.0,
+   "req_bw_mbps": Infinity,
+   "out_shape": [
+    1,
+    64,
+    160,
+    160
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": false
+   }
+  },
+  {
+   "cut_after": 2,
+   "layer": "C2f",
+   "alpha": 0.135734068671281,
+   "n_crossing": 1,
+   "crossing": [
+    2
+   ],
+   "crossing_bytes": {
+    "2": 3276800
+   },
+   "d_bytes": 3276800,
+   "d_kib": 3200.0,
+   "budget_bytes": 29315.44165639393,
+   "budget_kib": 28.628360992572198,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -3171.371639007428,
+   "req_bw_mbps": 100599.54185806285,
+   "out_shape": [
+    1,
+    64,
+    160,
+    160
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": false
+   }
+  },
+  {
+   "cut_after": 3,
+   "layer": "Conv",
+   "alpha": 0.1620475176385743,
+   "n_crossing": 1,
+   "crossing": [
+    3
+   ],
+   "crossing_bytes": {
+    "3": 1638400
+   },
+   "d_bytes": 1638400,
+   "d_kib": 1600.0,
+   "budget_bytes": 41541.32788282259,
+   "budget_kib": 40.567703010568934,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -1559.432296989431,
+   "req_bw_mbps": 35496.21726487306,
+   "out_shape": [
+    1,
+    128,
+    80,
+    80
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 4,
+   "layer": "C2f",
+   "alpha": 0.24670732990925276,
+   "n_crossing": 1,
+   "crossing": [
+    4
+   ],
+   "crossing_bytes": {
+    "4": 1638400
+   },
+   "d_bytes": 1638400,
+   "d_kib": 1600.0,
+   "budget_bytes": 80876.39315908655,
+   "budget_kib": 78.98085269442046,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -1521.0191473055795,
+   "req_bw_mbps": 18232.26707327924,
+   "out_shape": [
+    1,
+    128,
+    80,
+    80
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 5,
+   "layer": "Conv",
+   "alpha": 0.2700833361666302,
+   "n_crossing": 2,
+   "crossing": [
+    4,
+    5
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "5": 819200
+   },
+   "d_bytes": 2457600,
+   "d_kib": 2400.0,
+   "budget_bytes": 91737.47006642056,
+   "budget_kib": 89.58737311173883,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2310.412626888261,
+   "req_bw_mbps": 24110.540637305174,
+   "out_shape": [
+    1,
+    256,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 6,
+   "layer": "C2f",
+   "alpha": 0.35006588570123187,
+   "n_crossing": 2,
+   "crossing": [
+    4,
+    6
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "6": 819200
+   },
+   "d_bytes": 2457600,
+   "d_kib": 2400.0,
+   "budget_bytes": 128899.36214393486,
+   "budget_kib": 125.87828334368639,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2274.1217166563138,
+   "req_bw_mbps": 17159.433244752287,
+   "out_shape": [
+    1,
+    256,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 7,
+   "layer": "Conv",
+   "alpha": 0.37504777097707553,
+   "n_crossing": 3,
+   "crossing": [
+    4,
+    6,
+    7
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "6": 819200,
+    "7": 409600
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 140506.5705902237,
+   "budget_kib": 137.21344784201534,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2662.7865521579847,
+   "req_bw_mbps": 18365.546815072197,
+   "out_shape": [
+    1,
+    512,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 8,
+   "layer": "C2f",
+   "alpha": 0.43530474077667414,
+   "n_crossing": 3,
+   "crossing": [
+    4,
+    6,
+    8
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "6": 819200,
+    "8": 409600
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 168503.46518336222,
+   "budget_kib": 164.55416521812717,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2635.4458347818727,
+   "req_bw_mbps": 15314.106432125722,
+   "out_shape": [
+    1,
+    512,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 9,
+   "layer": "SPPF",
+   "alpha": 0.4789167667138085,
+   "n_crossing": 3,
+   "crossing": [
+    4,
+    6,
+    9
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "6": 819200,
+    "9": 409600
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 188766.70273440328,
+   "budget_kib": 184.3424831390657,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2615.6575168609343,
+   "req_bw_mbps": 13670.207523997293,
+   "out_shape": [
+    1,
+    512,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 10,
+   "layer": "Upsample",
+   "alpha": 0.48545735426406555,
+   "n_crossing": 4,
+   "crossing": [
+    4,
+    6,
+    9,
+    10
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "6": 819200,
+    "9": 409600,
+    "10": 1638400
+   },
+   "d_bytes": 4505600,
+   "d_kib": 4400.0,
+   "budget_bytes": 191805.62322494143,
+   "budget_kib": 187.31017893060687,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -4212.6898210693935,
+   "req_bw_mbps": 21141.403113319688,
+   "out_shape": [
+    1,
+    512,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 11,
+   "layer": "Concat",
+   "alpha": 0.4924035410096526,
+   "n_crossing": 3,
+   "crossing": [
+    4,
+    9,
+    11
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "9": 409600,
+    "11": 2457600
+   },
+   "d_bytes": 4505600,
+   "d_kib": 4400.0,
+   "budget_bytes": 195032.99524160984,
+   "budget_kib": 190.4619094156346,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -4209.538090584366,
+   "req_bw_mbps": 20791.558858933357,
+   "out_shape": [
+    1,
+    768,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 12,
+   "layer": "C2f",
+   "alpha": 0.5478156306123667,
+   "n_crossing": 3,
+   "crossing": [
+    4,
+    9,
+    12
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "9": 409600,
+    "12": 819200
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 220778.8373732709,
+   "budget_kib": 215.60433337233485,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2584.3956666276654,
+   "req_bw_mbps": 11688.076768142326,
+   "out_shape": [
+    1,
+    256,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 13,
+   "layer": "Upsample",
+   "alpha": 0.555186689021977,
+   "n_crossing": 4,
+   "crossing": [
+    4,
+    9,
+    12,
+    13
+   ],
+   "crossing_bytes": {
+    "4": 1638400,
+    "9": 409600,
+    "12": 819200,
+    "13": 3276800
+   },
+   "d_bytes": 6144000,
+   "d_kib": 6000.0,
+   "budget_bytes": 224203.61538683606,
+   "budget_kib": 218.9488431512071,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -5781.051156848793,
+   "req_bw_mbps": 24663.295417691406,
+   "out_shape": [
+    1,
+    256,
+    80,
+    80
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 14,
+   "layer": "Concat",
+   "alpha": 0.5636088803393673,
+   "n_crossing": 3,
+   "crossing": [
+    9,
+    12,
+    14
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "12": 819200,
+    "14": 4915200
+   },
+   "d_bytes": 6144000,
+   "d_kib": 6000.0,
+   "budget_bytes": 228116.77602767854,
+   "budget_kib": 222.77028908952983,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -5777.22971091047,
+   "req_bw_mbps": 24240.216332572865,
+   "out_shape": [
+    1,
+    384,
+    80,
+    80
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 15,
+   "layer": "C2f",
+   "alpha": 0.6220138905873318,
+   "n_crossing": 3,
+   "crossing": [
+    9,
+    12,
+    15
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "12": 819200,
+    "15": 1638400
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 255253.20391413907,
+   "budget_kib": 249.27070694740144,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2550.7292930525987,
+   "req_bw_mbps": 10109.491126575673,
+   "out_shape": [
+    1,
+    128,
+    80,
+    80
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 16,
+   "layer": "Conv",
+   "alpha": 0.6424679801707496,
+   "n_crossing": 4,
+   "crossing": [
+    9,
+    12,
+    15,
+    16
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "12": 819200,
+    "15": 1638400,
+    "16": 409600
+   },
+   "d_bytes": 3276800,
+   "d_kib": 3200.0,
+   "budget_bytes": 264756.6852868345,
+   "budget_kib": 258.5514504754243,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2941.448549524576,
+   "req_bw_mbps": 11138.982182092797,
+   "out_shape": [
+    1,
+    128,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 17,
+   "layer": "Concat",
+   "alpha": 0.6485285071315355,
+   "n_crossing": 3,
+   "crossing": [
+    9,
+    15,
+    17
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "15": 1638400,
+    "17": 1228800
+   },
+   "d_bytes": 3276800,
+   "d_kib": 3200.0,
+   "budget_bytes": 267572.5576259897,
+   "budget_kib": 261.3013258066306,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2938.6986741933692,
+   "req_bw_mbps": 11021.758083735369,
+   "out_shape": [
+    1,
+    384,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": false,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 18,
+   "layer": "C2f",
+   "alpha": 0.7033409688975167,
+   "n_crossing": 3,
+   "crossing": [
+    9,
+    15,
+    18
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "15": 1638400,
+    "18": 819200
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 293039.79767400876,
+   "budget_kib": 286.1716774160242,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2513.828322583976,
+   "req_bw_mbps": 8805.902885827978,
+   "out_shape": [
+    1,
+    256,
+    40,
+    40
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": true,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 19,
+   "layer": "Conv",
+   "alpha": 0.7263799787823066,
+   "n_crossing": 4,
+   "crossing": [
+    9,
+    15,
+    18,
+    19
+   ],
+   "crossing_bytes": {
+    "9": 409600,
+    "15": 1638400,
+    "18": 819200,
+    "19": 204800
+   },
+   "d_bytes": 3072000,
+   "d_kib": 3000.0,
+   "budget_bytes": 303744.29764172924,
+   "budget_kib": 296.6252906657512,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2703.374709334249,
+   "req_bw_mbps": 9102.39310323159,
+   "out_shape": [
+    1,
+    256,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": true,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 20,
+   "layer": "Concat",
+   "alpha": 0.7321421478121862,
+   "n_crossing": 3,
+   "crossing": [
+    15,
+    18,
+    20
+   ],
+   "crossing_bytes": {
+    "15": 1638400,
+    "18": 819200,
+    "20": 614400
+   },
+   "d_bytes": 3072000,
+   "d_kib": 3000.0,
+   "budget_bytes": 306421.54542723706,
+   "budget_kib": 299.2397904562862,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2700.7602095437137,
+   "req_bw_mbps": 9022.864224984893,
+   "out_shape": [
+    1,
+    768,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": true,
+    "100000": true
+   }
+  },
+  {
+   "cut_after": 21,
+   "layer": "C2f",
+   "alpha": 0.7894916388357197,
+   "n_crossing": 3,
+   "crossing": [
+    15,
+    18,
+    21
+   ],
+   "crossing_bytes": {
+    "15": 1638400,
+    "18": 819200,
+    "21": 409600
+   },
+   "d_bytes": 2867200,
+   "d_kib": 2800.0,
+   "budget_bytes": 333067.55269404623,
+   "budget_kib": 325.2612819277795,
+   "budget_alpha1_kib": 420.7763671875,
+   "feasible": false,
+   "feasible_even_at_alpha1": false,
+   "margin_kib": -2474.7387180722203,
+   "req_bw_mbps": 7747.617500196461,
+   "out_shape": [
+    1,
+    512,
+    20,
+    20
+   ],
+   "bw_scan": {
+    "100": false,
+    "900": false,
+    "1000": false,
+    "10000": true,
+    "100000": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+rule,seed,submitted,ontime_all,ontime_adm,rejected_pct
+earliest_finish_cap32_none_wall,1,6960,74.569,84.226,11.466
+earliest_finish_cap32_none_wall,2,6960,73.233,80.23,8.721
+earliest_finish_cap32_none_wall,3,6960,79.626,88.052,9.569
+earliest_finish_cap32_none_wall,4,6960,76.121,83.551,8.894
+earliest_finish_cap32_none_wall,5,6960,80.388,96.85,16.997
+earliest_finish_cap4_none_wall,1,6960,2.557,2.746,6.853
+earliest_finish_cap4_none_wall,2,6960,1.997,2.165,7.744
+earliest_finish_cap4_none_wall,3,6960,1.954,2.105,7.155
+earliest_finish_cap4_none_wall,4,6960,2.744,2.941,6.695
+earliest_finish_cap4_none_wall,5,6960,1.997,2.152,7.184
+proposed_fin_none_wall,1,6960,80.33,96.496,16.753
+proposed_fin_none_wall,2,6960,75.675,96.784,21.81
+proposed_fin_none_wall,3,6960,76.868,90.801,15.345
+proposed_fin_none_wall,4,6960,79.813,95.152,16.121
+proposed_fin_none_wall,5,6960,76.825,88.424,13.118
