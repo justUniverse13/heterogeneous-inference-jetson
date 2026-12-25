@@ -12,18 +12,35 @@ def layer_inputs(module, idx):
     src = f if isinstance(f, (list, tuple)) else [f]
     return [idx - 1 if s == -1 else s for s in src]
 
-def crossing_sets(layers):
-    consumers = defaultdict(list)
+def last_consumers(layers):
+    last = [-1] * len(layers)
     for j, m in enumerate(layers):
         for i in layer_inputs(m, j):
             if i >= 0:
-                consumers[i].append(j)
-    n = len(layers)
-    out = {}
+                last[i] = max(last[i], j)
+    return last
+
+def crossing_bytes(last, sizes):
+    n = len(last)
+    diff = [0] * (n + 1)
+    for i, j in enumerate(last):
+        if j > i:
+            diff[i] += sizes[i]
+            diff[j] -= sizes[i]
+    out, total = ([], 0)
     for k in range(n - 1):
-        crossing = {i for i in range(k + 1) if any((j > k for j in consumers[i]))}
-        out[k] = sorted(crossing)
+        total += diff[k]
+        out.append(total)
     return out
+
+def crossing_sets(layers):
+    last = last_consumers(layers)
+    return {k: [i for i in range(k + 1) if last[i] > k] for k in range(len(layers) - 1)}
+
+def count_tensors(x):
+    if torch.is_tensor(x):
+        return 1
+    return sum(map(count_tensors, x)) if isinstance(x, (list, tuple)) else 0
 
 def self_test():
     class M:
@@ -35,6 +52,7 @@ def self_test():
     assert cs[0] == [0], cs
     assert cs[1] == [0, 1], cs
     assert cs[2] == [0, 2], cs
+    assert crossing_bytes(last_consumers(toy), [5, 7, 11, 13]) == [5, 12, 16]
     return True
 
 def main():
@@ -75,6 +93,7 @@ def main():
           f" B/element), imgsz {args.imgsz}")
     sizes = {}
     shapes = {}
+    outputs = {}
     times = defaultdict(float)
     handles = []
     state = {"t0": None}
@@ -92,6 +111,7 @@ def main():
             if dev == "cuda":
                 torch.cuda.synchronize()
             times[idx] += time.perf_counter() - state["t0"]
+            outputs[idx] = count_tensors(out)
             t = out
             while isinstance(t, (list, tuple)):
                 t = t[0]
@@ -132,7 +152,12 @@ def main():
     t_full = args.tfull_ms if args.tfull_ms else t_full_measured
     t_src = args.tfull_label if args.tfull_ms else f"measured here ({gpu})"
     print(f"T_full used for the budget: {t_full:.3f} ms [{t_src}]")
+    last = last_consumers(layers)
     cross = crossing_sets(layers)
+    several = [i for i in range(n) if last[i] > i and outputs.get(i) != 1]
+    if several:
+        raise SystemExit(f"layers {several} have several output tensors: count each tensor apart")
+    total_bytes = crossing_bytes(last, [sizes.get(i, 0) for i in range(n)])
 
     def budget_bytes(alpha, bw, tf):
         return max(0.0, alpha * tf - args.lat_ms) * bw * BYTES_PER_MBPS_MS
@@ -144,7 +169,8 @@ def main():
         alpha = cum / total_layer_ms
         idxs = cross[k]
         parts = {i: sizes.get(i, 0) for i in idxs}
-        d_bytes = sum(parts.values())
+        d_bytes = total_bytes[k]
+        assert d_bytes == sum(parts.values())
         b_main = budget_bytes(alpha, args.bw_mbps, t_full)
         b_alpha1 = budget_bytes(1.0, args.bw_mbps, t_full)
         win_ms = alpha * t_full - args.lat_ms

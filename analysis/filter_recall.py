@@ -10,7 +10,7 @@ D = {
 }
 GT = {}
 for s, q in SEQ.items():
-    g = pd.read_csv(os.path.join(os.environ.get("MOT20_DIR", "MOT20"), "train", q, "gt/gt.txt"), header=None,
+    g = pd.read_csv(os.path.join(os.environ.get("MOT20_DIR", "datasets/MOT20"), "train", q, "gt/gt.txt"), header=None,
                     names="f id x y w h conf cls vis".split())
     g = g[(g.conf == 1) & (g.cls == 1) & (g.vis >= 0.25)]
     GT[s] = {f: np.c_[gg.x, gg.y, gg.x + gg.w, gg.y + gg.h] for f, gg in g.groupby("f")}

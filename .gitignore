@@ -3,6 +3,6 @@ __pycache__/
 *.engine
 *.onnx
 *.pt
-MOT20/
-data/dts_a/
+/datasets/
+/data/dts_a/
 runs_*/

@@ -9,6 +9,7 @@ NODES = ["nx1", "nx2", "nx3", "nx4", "nano1"]
 DATA = Path(__file__).resolve().parent.parent / "data/main/service_times_119fps.csv.gz"
 MODES = [("equal links, 4 ms", {}, 159), ("equal links, 4 ms", {}, 178),
          ("link to nx4 59 ms", {"nx4": 59.0}, 136)]
+SWEEP = [5, 15, 25, 30, 33, 34, 36, 45, 59]
 RULES = ["round_robin", "proportional", "count_times_estimate", "residual_sum", "residual_max"]
 
 def load():
@@ -85,8 +86,22 @@ def simulate(times, rule, fps, seed, link, deadline=100.0, duration=120.0):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", type=int, default=10)
+    ap.add_argument("--sweep", action="store_true",
+                    help="change only the transfer time to nx4 at 136 fps")
     a = ap.parse_args()
     times = load()
+    if a.sweep:
+        rate = {n: 1000 / st.mean(v) for n, v in times.items()}
+        flow = 136 * rate["nx4"] / sum(rate.values())
+        print(f"proportional flow to nx4 {flow:.2f} fps, critical transfer {1000 / flow:.2f} ms")
+        print("transfer to nx4, ms | rule | on time, % | p95, ms")
+        for u in SWEEP:
+            link = {n: float(u) if n == "nx4" else 4.0 for n in NODES}
+            for rule in ("proportional", "residual_sum"):
+                r = [simulate(times, rule, 136, s, link) for s in range(1, a.seeds + 1)]
+                print(u, "|", rule, "|", f"{st.mean(x[0] for x in r):.2f} |",
+                      f"{st.mean(x[2] for x in r):.1f}")
+        raise SystemExit
     print("samples", sum(map(len, times.values())))
     print("mode | fps | rule | on time, % | p50, ms | p95, ms | decisions unlike residual_sum, %")
     for title, special, fps in MODES:

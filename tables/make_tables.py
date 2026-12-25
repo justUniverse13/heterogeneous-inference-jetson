@@ -30,10 +30,30 @@ def spread(rows, key, digits=1):
     v = col(rows, key)
     return f"{st.fmean(v):.{digits}f} ± {st.stdev(v):.{digits}f}"
 
-def paired(a, b, key="ontime_all"):
+def differences(a, b, key="ontime_all"):
     x = {r["seed"]: float(r[key]) for r in a}
     y = {r["seed"]: float(r[key]) for r in b}
-    d = [x[s] - y[s] for s in sorted(set(x) & set(y))]
+    return [x[s] - y[s] for s in sorted(set(x) & set(y))]
+
+def p_value(d, steps=200000):
+    k = len(d) - 1
+    t = abs(st.fmean(d)) / (st.stdev(d) / math.sqrt(len(d)))
+    c = math.gamma((k + 1) / 2) / (math.sqrt(k * math.pi) * math.gamma(k / 2))
+    h = t / steps
+    f = [c * (1 + (i * h) ** 2 / k) ** (-(k + 1) / 2) for i in range(steps + 1)]
+    area = h / 3 * (f[0] + f[-1] + 4 * sum(f[1:-1:2]) + 2 * sum(f[2:-1:2]))
+    return 1 - 2 * area
+
+def holm(p):
+    order = sorted(range(len(p)), key=p.__getitem__)
+    out, top = ([0.0] * len(p), 0.0)
+    for rank, i in enumerate(order):
+        top = max(top, min(1.0, (len(p) - rank) * p[i]))
+        out[i] = top
+    return out
+
+def paired(a, b, key="ontime_all"):
+    d = differences(a, b, key)
     m = st.fmean(d)
     h = T975[len(d) - 1] * st.stdev(d) / math.sqrt(len(d))
     return f"{m:.1f} ({m - h:.1f}; {m + h:.1f})"
@@ -64,20 +84,44 @@ def t2_12():
          [(k[0], spread(v, "ontime_all"), spread(v, "ontime_adm"), spread(v, "goodput"),
            avg(v, "lat_p95")) for k, v in sorted(g.items())])
 
+def t2_14():
+    rows = read("failover_counters.csv")
+    g = {(k[0], k[1].rsplit("_s", 1)[0], k[2]): [] for k in group(rows, "experiment", "run",
+                                                                    "window")}
+    for r in rows:
+        g[r["experiment"], r["run"].rsplit("_s", 1)[0], r["window"]].append(r)
+    out = []
+    for (e, rule, w), v in g.items():
+        if w not in ("before", "after_all", "after_0_2s", "after_from_2s", "after_5_35s"):
+            continue
+        cells = [spread(v, k, 2) if len(col(v, k)) > 1 else "" for k in (
+            "sent", "not_completed", "p_sent_pct", "g_admitted_pct",
+            "p_sent_coordinator_clock_pct")]
+        out.append((e, rule, w, *cells))
+    show("2.14 and section 2.10.5", "Coordinator failure, windows counted from the event",
+         ["experiment", "rule", "window", "sent", "not completed", "P, % of sent",
+          "G, % of admitted", "P by the coordinator clock, %"], out)
+
 def t2_16():
-    names = [("60 ms", "deadline_60"), ("80 ms", "deadline_80"), ("150 ms", "deadline_150"),
-             ("nodes slowed down, 2 to 60 s after the event", "slow_nodes_window")]
-    rows = []
+    names = [("60 ms", "e07_deadlines/deadline_60"), ("80 ms", "e07_deadlines/deadline_80"),
+             ("100 ms", "e04_fixed_limits/per_run"), ("150 ms", "e07_deadlines/deadline_150"),
+             ("nodes slowed down, 2 to 60 s after the event", "e07_deadlines/slow_nodes_window")]
+    rows, first, second = [], [], []
     for title, f in names:
-        g = {k[0]: v for k, v in group(read(f"e07_deadlines/{f}.csv"), "rule").items()}
+        g = {k[0]: v for k, v in group(read(f"{f}.csv"), "rule").items()}
         p = g["proposed_fin_none_wall"]
         c = g["earliest_finish_cap32_none_wall"]
         m = g.get("earliest_finish_capD_none_wall")
-        rows.append((title, spread(c, "ontime_all"), spread(m, "ontime_all") if m else "",
-                     spread(p, "ontime_all"), paired(p, c), paired(p, m) if m else ""))
+        first.append(p_value(differences(p, c)))
+        second.append(p_value(differences(p, m or c)))
+        rows.append([title, spread(c, "ontime_all"), spread(m, "ontime_all") if m else "same",
+                     spread(p, "ontime_all"), paired(p, c), paired(p, m or c)])
+    for r, p1, h1, p2, h2 in zip(rows, first, holm(first), second, holm(second)):
+        r += [f"{p1:.4f}", f"{h1:.4f}", f"{p2:.4f}", f"{h2:.4f}"]
     show("2.16", "On time of offered frames under changed conditions, %",
          ["condition", "fixed 3/2", "limits for this deadline", "admission",
-          "admission minus fixed", "admission minus limits"], rows)
+          "admission minus fixed", "admission minus limits", "p, fixed", "p Holm, fixed",
+          "p, limits", "p Holm, limits"], rows)
 
 def t3_11():
     g = group(read("e09_full_chain/per_run.csv"), "x", "rule")
